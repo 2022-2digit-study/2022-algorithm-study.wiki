@@ -174,5 +174,4 @@ if len(result) == N:
 ## Reference
 BOJ - 2252: [https://www.acmicpc.net/problem/2252](https://www.acmicpc.net/problem/2252)
 
-과거의 나: [https://github.com/YangTaeyoung/Algorithm/tree/master/TopologySort]
-(https://github.com/YangTaeyoung/Algorithm/tree/master/TopologySort)
+과거의 나: [https://github.com/YangTaeyoung/Algorithm/tree/master/TopologySort](https://github.com/YangTaeyoung/Algorithm/tree/master/TopologySort)
