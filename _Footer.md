@@ -1,6 +1,7 @@
 # Edited by Giraffe
 ### 1. [Segment Tree](https://github.com/2022-2digit-study/2022-algorithm-study/wiki/%5BGiraffe%5D-Segment-Tree)
 ### 2. [Topology Sort](https://github.com/2022-2digit-study/2022-algorithm-study/wiki/%5BGiraffe%5D-Topology-Sort)
+### 3. [Kruskal Algorithm](https://github.com/2022-2digit-study/2022-algorithm-study/wiki/%5BGiraffe%5D-Kruskal-Algorithm)
 # Edited by Erin
 ### 1. [Segment Tree](https://github.com/2022-2digit-study/2022-algorithm-study/wiki/%5BErin%5D-Segment-Tree)
 
