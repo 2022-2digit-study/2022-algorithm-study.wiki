@@ -5,4 +5,4 @@
 ### 1. [Segment Tree](https://github.com/2022-2digit-study/2022-algorithm-study/wiki/%5BErin%5D-Segment-Tree)
 
 # Edited by Marco
-### 1. [스택/큐:프린터]
+### 1. [스택/큐:프린터]()
