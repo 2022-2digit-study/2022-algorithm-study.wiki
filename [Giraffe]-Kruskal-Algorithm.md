@@ -123,3 +123,9 @@ for edge in edges:
     else:
         continue
 ```
+
+---
+## Reference
+BOJ-1922(네트워크 연결): https://www.acmicpc.net/problem/1922
+
+과거의 나: https://github.com/YangTaeyoung/Algorithm/blob/master/Kruskal-Algorithm/main.cpp
