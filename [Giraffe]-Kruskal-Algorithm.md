@@ -33,6 +33,7 @@
 알고리즘 자체는 매우 간단하다.
 
 1. 데이터를 트리 형태로 만든다
+
 2. 정점 연결하는 간선을 비용을 기준으로 오름차순으로 정렬한다.
 3. 적은 비용을 가진 간선 순으로 간선이 연결하는 노드를 기준으로 트리를 합친다.
 
@@ -43,8 +44,82 @@
 
 ## 구현
 
-### 1. 데이터를 트리 형태로 만든다
-### 2. 데이터를 연결하는 간선을 비용을 기준으로 오름차순으로 정렬한다.
-### 3. 적은 비용을 가진 간선 순으로 간선이 연결하는 노드를 기준으로 트리를 합친다.
-#### 3-1 이 때 사이클이 발생할 경우 해당 간선을 버린다.
+### 0. 필요한 자료구조 구현 (Edge, UnionFind)
+#### UnionFind
 
+합치기 좋은 트리로 만들기 위해 트리를 구성하는 자료구조를 유니온 파인드로 만든다.
+
+```python
+class UnionFind:
+    def __init__(self, size):
+        self.parent = [i for i in range(size)]
+
+    def find(self, elem, with_initialize: bool = False):
+        if self.parent[elem] == elem:
+            return elem
+        elem_parent = self.find(self.parent[elem])
+        if with_initialize:
+            self.parent[elem] = elem_parent
+        return elem_parent
+
+    def union(self, elem1, elem2):
+        elem1_parent = self.find(elem1, True)
+        elem2_parent = self.find(elem2, True)
+        if elem1_parent > elem2_parent:
+            self.parent[elem1_parent] = elem2_parent
+        elif elem1_parent < elem2_parent:
+            self.parent[elem2_parent] = elem1_parent
+```
+
+#### Edge
+
+간선을 구성하는 기본적인 자료구조이다.
+정렬 함수(`sort()`)를 사용하기 위해 미만 연산자를 오버로딩한다.
+
+```python
+class Edge:
+    def __init__(self, src, dst, cost):
+        self.src = src
+        self.dst = dst
+        self.cost = cost
+
+    def __lt__(self, edge):
+        return self.cost < edge.cost
+```
+
+### 1. 데이터를 트리 형태로 만든다
+
+실제로는 단순히 유니온 파인드 자료구조를 크기에 맞게 초기화한다.
+
+```python
+# 1. 모든 노드를 트리로 만들기
+uf = UnionFind(N + 1)
+```
+
+### 2. 데이터를 연결하는 간선을 비용을 기준으로 오름차순으로 정렬한다.
+
+```python
+# 2. 정점을 연결하는 간선을 비용 기준으로 오름차순 정렬하기
+edges = []
+for _ in range(M):
+    a, b, c = map(int, sys.stdin.readline().split())
+    edges.append(Edge(a, b, c))
+edges.sort()
+```
+
+### 3. 적은 비용을 가진 간선 순으로 간선이 연결하는 노드를 기준으로 트리를 합친다.
+```python
+# 3. 적은 비용을 가진 간선 순으로 간선을 연결하는 노드를 기준으로 트리를 합침
+for edge in edges:
+    if uf.find(edge.src) != uf.find(edge.dst):
+        uf.union(edge.src, edge.dst)
+        answer += edge.cost
+```
+
+#### 3-1. 이 때 사이클이 발생할 경우 해당 간선을 버린다.
+
+```python
+    # 3-1: 사이클이 발생할 경우 해당 간선을 버린다.
+    else:
+        continue
+```
