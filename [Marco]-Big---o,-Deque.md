@@ -56,12 +56,14 @@ def solution(p, l):
     
 일반적으로 빅 오(Big - O) 표기법을 사용하는데 
 
-이는 실행과정에서 최악의 시나리오까지 고려 할 수 있기때문에 이슈 대응이 가능하다고 판단된다
+이는 실행과정에서 최악의 시나리오까지 고려 할 수 있기 때문에 적절한 이슈 대응이 가능하다고 판단 된다.
 
 ## Big - O 표기법
 
 ![image](https://blog.chulgil.me/content/images/2019/02/Screen-Shot-2019-02-07-at-2.31.54-PM-1.png)
-####### 출처 :http://bigocheatsheet.com/
+#### 출처 :http://bigocheatsheet.com/
+
+
 아래는 실행시간이 빠른순으로 입력값 N에 따른 시간복잡도이다.
 ```python
 
