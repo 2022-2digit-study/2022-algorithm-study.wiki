@@ -7,4 +7,4 @@
 ### 2. [Prim Algorithm](https://github.com/2022-2digit-study/2022-algorithm-study/wiki/%5BErin%5D-Prim-Algorithm)
 
 # Edited by Marco
-### 1. [스택/큐:프린터]()
+### 1. [스택/큐:프린터](https://github.com/2022-2digit-study/2022-algorithm-study/wiki/%5BMarco%5D-Big---o,-Deque)
