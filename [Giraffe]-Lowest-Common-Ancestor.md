@@ -177,11 +177,11 @@ Balanced Tree는 리프노드들의 depth차이가 1이상 나지 않는 트리�
 
 예를 들어 위와 같은 트리의 부모 정보를 저장한다면 parent 배열은 다음과 같을 것이다.
 
-<img width="213" alt="image" src="https://user-images.githubusercontent.com/59782504/172209789-c6cd18f3-98de-4ffb-af43-355740d730d0.png">
+<img width="149" alt="image" src="https://user-images.githubusercontent.com/59782504/172216271-0955853f-ca4e-4c08-9372-ff58c447e7f5.png">
 
 이를 Recursive하게 저장한다면 다음과 같이 저장할 수도 있을 것이다.
 
-<img width="705" alt="image" src="https://user-images.githubusercontent.com/59782504/172212358-115e9887-4d48-4e89-8ca1-0000b8efeaa5.png">
+<img width="400" alt="image" src="https://user-images.githubusercontent.com/59782504/172212358-115e9887-4d48-4e89-8ca1-0000b8efeaa5.png">
 
 이렇게 구현하면 최대 O(N*log(N))만큼의 공간복잡도가 필요하다.
 
