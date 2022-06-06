@@ -167,3 +167,135 @@ Balanced Tree는 리프노드들의 depth차이가 1이상 나지 않는 트리�
 그러나 해당 문제의 경우 트리의 깊이를 조정하는 Balancing 작업을 할 경우 정작 중요한 부모, 자식 관계가 수정되기 때문에 공통 조상이 무엇인지 찾을 수 없게 될 수 있다.
 
 따라서 트리 자체를 재편하기 보다. 동적 계획법을 사용하여 부모 배열을 `2 ** i` 번째의 부모 배열을 담도록 개편하여 노드를 올라가는 과정을 축약하면 더욱 수월하게 풀 수 있을 것이다.
+
+
+## 개선점. 1: 부모 노드를 Recursive 하게 저장하기
+
+성능을 개선하기 위해선 배열을 2차원 배열로 만들고, 각 배열의 요소에 2**i 번째 부모를 저장해야 한다.
+ 
+<img width="213" alt="image" src="https://user-images.githubusercontent.com/59782504/172209654-df916e1b-e81b-42d8-b15f-ef5ee68beb95.png">
+
+예를 들어 위와 같은 트리의 부모 정보를 저장한다면 parent 배열은 다음과 같을 것이다.
+
+<img width="213" alt="image" src="https://user-images.githubusercontent.com/59782504/172209789-c6cd18f3-98de-4ffb-af43-355740d730d0.png">
+
+이를 Recursive하게 저장한다면 다음과 같이 저장할 수도 있을 것이다.
+
+<img width="705" alt="image" src="https://user-images.githubusercontent.com/59782504/172212358-115e9887-4d48-4e89-8ca1-0000b8efeaa5.png">
+
+이렇게 구현하면 최대 O(N*log(N))만큼의 공간복잡도가 필요하다.
+
+## 개선점. 2: 올라가는 횟수를 2의 제곱수로 만들기
+이진수를 활용하자. 컴퓨터 공학을 배운 사람이라면 알다시피 모든 수는 이진수를 통해 변환될 수 있다.
+특히 `2. 두 노드를 찾아 동일한 Depth로 맞추기` 부분에서 두 노드의 depth 차이 만큼 올라와야 하는 부분에서 이진수를 적용한다면 다음과 같이 노드를 올라오도록 할 수 있을 것이다.
+
+두 노드의 `depth` 차가 `11`일 경우: `8 + 2 + 1`과 같은 형식으로 수를 만들어 올라오게 지정할 수 있을 것이다.
+
+또한 3. 하나씩 노드를 올라가며 공통된 조상을 찾기 부분 역시 개선할 수 있다. 이미 위 부분에서 두 노드의 depth가 같도록 설정되었을 것이므로, 생성된 배열을 역으로 탐색해가며 내려오다가, 해당 부모의 노드가 서로 달라질때를 기준으로 부모 노드를 적절히 변경하면, 2**i 번씩 부모를 변경하면서 공통 조상노드를 찾을 수 있다.
+
+# 구현
+
+## 개선점. 1: 부모 노드를 Recursive 하게 저장하기
+
+```python
+parent = [[0] * LOG for _ in range(N + 1)]
+
+def set_parent():
+    dfs(1, 0)
+    for i in range(1, LOG):
+        for j in range(1, N + 1):
+            parent[j][i] = parent[parent[j][i - 1]][i - 1]
+```
+
+## 개선점. 2: 올라가는 횟수를 2의 제곱수로 만들기
+
+```python
+def lca(node_1, node_2):
+    # 노드의 깊이는 1번이 더 작게 설정
+    if depth[node_1] > depth[node_2]:
+        node_1, node_2 = node_2, node_1
+
+    # 두 노드의 depth 맞추기
+    for i in range(LOG - 1, -1, -1):
+        if depth[node_2] - depth[node_1] >= 2 ** i:
+            node_2 = parent[node_2][i]
+
+    if node_1 == node_2:
+        return node_1
+
+    for i in range(LOG - 1, -1, -1):
+        if parent[node_1][i] != parent[node_2][i]:
+            node_1 = parent[node_1][i]
+            node_2 = parent[node_2][i]
+
+    return parent[node_1][0]
+```
+
+## Full Code
+```pythob
+import sys
+from pprint import pprint
+
+def dfs(node: int, d: int):
+    # 깊이 설정 (현재노드)
+    depth[node] = d
+    visited[node] = True
+    # 자식 노드의 부모 설정
+    for adj_node in graph[node]:
+        if not visited[adj_node]:
+            parent[adj_node][0] = node
+            dfs(adj_node, d + 1)
+
+
+def set_parent():
+    dfs(1, 0)
+    for i in range(1, LOG):
+        for j in range(1, N + 1):
+            parent[j][i] = parent[parent[j][i - 1]][i - 1]
+
+def lca(node_1, node_2):
+    # 노드의 깊이는 1번이 더 작게 설정
+    if depth[node_1] > depth[node_2]:
+        node_1, node_2 = node_2, node_1
+
+    # 두 노드의 depth 맞추기
+    for i in range(LOG - 1, -1, -1):
+        if depth[node_2] - depth[node_1] >= 2 ** i:
+            node_2 = parent[node_2][i]
+
+    if node_1 == node_2:
+        return node_1
+
+    for i in range(LOG - 1, -1, -1):
+        if parent[node_1][i] != parent[node_2][i]:
+            node_1 = parent[node_1][i]
+            node_2 = parent[node_2][i]
+
+    return parent[node_1][0]
+
+
+LOG = 21
+N = int(sys.stdin.readline())
+depth = [0] * (N + 1)
+parent = [[0] * LOG for _ in range(N + 1)]
+visited = [False] * (N + 1)
+graph = [[] for _ in range(N + 1)]
+
+for _ in range(N - 1):
+    a, b = map(int, sys.stdin.readline().split())
+    graph[a].append(b)
+    graph[b].append(a)
+
+set_parent()
+
+M = int(sys.stdin.readline())
+for _ in range(M):
+    a, b = map(int, sys.stdin.readline().split())
+    print(lca(a, b))
+```
+
+<img width="381" alt="image" src="https://user-images.githubusercontent.com/59782504/172213803-4efe7473-a8cb-4412-b9a8-be8f6171cca9.png">
+
+# Reference
+https://bbbyung2.tistory.com/76
+https://www.youtube.com/watch?v=O895NbxirM8&t=491s
