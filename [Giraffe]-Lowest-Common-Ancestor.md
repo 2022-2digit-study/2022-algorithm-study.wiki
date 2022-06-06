@@ -232,7 +232,7 @@ def lca(node_1, node_2):
 ```
 
 ## Full Code
-```pythob
+```python
 import sys
 from pprint import pprint
 
@@ -297,5 +297,11 @@ for _ in range(M):
 <img width="381" alt="image" src="https://user-images.githubusercontent.com/59782504/172213803-4efe7473-a8cb-4412-b9a8-be8f6171cca9.png">
 
 # Reference
+
 https://bbbyung2.tistory.com/76
+
+https://ca.ramel.be/163
+
 https://www.youtube.com/watch?v=O895NbxirM8&t=491s
+
+https://m.blog.naver.com/kks227/220793361738
